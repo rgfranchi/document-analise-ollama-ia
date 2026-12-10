@@ -1,0 +1,1 @@
+print("Ambiente isolado funcionando!")

@@ -1,0 +1,24 @@
+{
+  "modelo": "llama3.1:8b",
+  "inicio_execucao": "2026-11-27 18:20:22",
+  "fim_execucao": "2026-11-27 18:20:35",
+  "duracao_segundos": 12.886116,
+  "resposta_json": {
+    "transacoes": [
+      {
+        "ativo": "PETROBRAS",
+        "data": "24/11/2026",
+        "c_v": "C",
+        "quantidade": 10,
+        "valor": 407.1
+      },
+      {
+        "ativo": "VALE",
+        "data": "24/11/2026",
+        "c_v": "C",
+        "quantidade": 15,
+        "valor": 849.6
+      }
+    ]
+  }
+}

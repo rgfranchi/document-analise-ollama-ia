@@ -1,0 +1,24 @@
+{
+  "modelo": "qwen2.5:14b",
+  "inicio_execucao": "2026-11-28 13:48:12",
+  "fim_execucao": "2026-11-28 13:48:38",
+  "duracao_segundos": 26.003727,
+  "resposta_json": {
+    "transacoes": [
+      {
+        "ativo": "PETROBRAS PN N2",
+        "data": "24/11/2026",
+        "c_v": "C",
+        "quantidade": 10,
+        "valor": 407.1
+      },
+      {
+        "ativo": "VALE ON NM",
+        "data": "24/11/2026",
+        "c_v": "C",
+        "quantidade": 15,
+        "valor": 849.6
+      }
+    ]
+  }
+}

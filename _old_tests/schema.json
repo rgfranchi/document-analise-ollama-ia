@@ -1,0 +1,205 @@
+{
+  "name": "b3_brokerage_note_extractor",
+  "description": "Extract structured data from B3 brokerage notes including transactions, client details, and financial summaries",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "nota_negociacao": {
+        "type": "object",
+        "properties": {
+          "nr_nota": {
+            "type": "string",
+            "description": "N\u00famero da nota de negocia\u00e7\u00e3o encontrada na se\u00e7\u00e3o NOTA DE NEGOCIA\u00c7\u00c3O",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "folha": {
+            "type": "string",
+            "description": "N\u00famero da folha da nota de negocia\u00e7\u00e3o",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "data_pregao": {
+            "type": "string",
+            "description": "Data do preg\u00e3o da nota de negocia\u00e7\u00e3o",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "endereco": {
+            "type": "string",
+            "description": "Endere\u00e7o da institui\u00e7\u00e3o financeira",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "cnpj": {
+            "type": "string",
+            "description": "CNPJ da institui\u00e7\u00e3o financeira",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "codigo_cliente": {
+            "type": "string",
+            "description": "C\u00f3digo do cliente na se\u00e7\u00e3o NOTA DE NEGOCIA\u00c7\u00c3O",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          }
+        }
+      },
+      "negocios_realizados": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "prazo": {
+              "type": "string",
+              "description": "Prazo da transa\u00e7\u00e3o encontrada na se\u00e7\u00e3o NEG\u00d3CIOS REALIZADOS",
+              "confidence": {
+                "type": "number",
+                "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+              }
+            },
+            "c_v": {
+              "type": "string",
+              "description": "C\u00f3digo de valor da transa\u00e7\u00e3o",
+              "confidence": {
+                "type": "number",
+                "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+              }
+            },
+            "quantidade": {
+              "type": "string",
+              "description": "Quantidade negociada na transa\u00e7\u00e3o",
+              "confidence": {
+                "type": "number",
+                "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+              }
+            },
+            "valor": {
+              "type": "string",
+              "description": "Valor da transa\u00e7\u00e3o",
+              "confidence": {
+                "type": "number",
+                "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+              }
+            },
+            "data_transacao": {
+              "type": "string",
+              "description": "Data da transa\u00e7\u00e3o realizada",
+              "confidence": {
+                "type": "number",
+                "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+              }
+            }
+          }
+        }
+      },
+      "resumo_negocios": {
+        "type": "object",
+        "properties": {
+          "debentures": {
+            "type": "string",
+            "description": "Valor total de deb\u00eantures no resumo de neg\u00f3cios",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "acoes": {
+            "type": "string",
+            "description": "Valor total de a\u00e7\u00f5es no resumo de neg\u00f3cios",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "obrigacoes": {
+            "type": "string",
+            "description": "Valor total de obriga\u00e7\u00f5es no resumo de neg\u00f3cios",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          }
+        }
+      },
+      "resumo_financeiro": {
+        "type": "object",
+        "properties": {
+          "total_transacoes": {
+            "type": "string",
+            "description": "Total de transa\u00e7\u00f5es no resumo financeiro",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "valor_total": {
+            "type": "string",
+            "description": "Valor total das transa\u00e7\u00f5es no resumo financeiro",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "taxa_servico": {
+            "type": "string",
+            "description": "Taxa de servi\u00e7o cobrada no resumo financeiro",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          }
+        }
+      },
+      "cliente": {
+        "type": "object",
+        "properties": {
+          "cliente": {
+            "type": "string",
+            "description": "Nome do cliente na se\u00e7\u00e3o CLIENTE",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "rafael_guerra_franchi": {
+            "type": "string",
+            "description": "Nome completo do cliente Rafael Guerra Franchi",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "cpf_cnpj_cvm_cob": {
+            "type": "string",
+            "description": "CPF/CNPJ/CVM/COB do cliente",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          },
+          "complemento_nome": {
+            "type": "string",
+            "description": "Complemento do nome do cliente",
+            "confidence": {
+              "type": "number",
+              "description": "Confidence 0-1: 1.0=verbatim, 0.7=implied, 0.4=inferred, 0.0=not found"
+            }
+          }
+        }
+      }
+    }
+  }
+}

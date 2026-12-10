@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="vendor/jsoneditor/jsoneditor.min.css" rel="stylesheet" type="text/css">
+    <script src="vendor/jsoneditor/jsoneditor.min.js"></script>
+</head>
+<body>
+
+    <!-- Barra de título customizada para Mac -->
+    <div class="title-bar pywebview-drag-region">
+        <div class="traffic-lights ">
+            <div class="mac-btn close" onclick="window.pywebview.api.window_close()"></div>
+            <div class="mac-btn minimize" onclick="window.pywebview.api.window_minimize()"></div>
+            <div class="mac-btn maximize" onclick="window.pywebview.api.window_toggle_fullscreen()"></div>
+        </div>
+        <div class="title-text">Document Extractor</div>
+    </div>
+
+    <header>
+        <h1>🤖 Document Extractor</h1>
+    </header>
+
+    <nav class="tab-bar">
+        <button class="tab-btn active" onclick="switchTab('tab-config')">⚙️ Configurações</button>
+        <button class="tab-btn" onclick="switchTab('tab-pdf')">📂 PDFs</button>
+        <button class="tab-btn" onclick="switchTab('tab-text')">📝 Texto Livre</button>
+    </nav>
+
+    <main class="container">
+        <!-- ABA 1: CONFIGURAÇÕES -->
+        <section id="tab-config" class="tab-content active">
+            <div class="card">
+                <h2>Modelo de IA</h2>
+                <div class="form-group">
+                    <label>Modelo (Ollama):</label>
+                    <select id="ai_model">
+                        <option value="llama3.1:8b">llama3.1:8b (Rápido)</option>
+                        <option value="qwen2.5:14b" selected>qwen2.5:14b (Preciso)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 20px;">
+                <h2>Editor de Configurações (JSON)</h2>
+                
+                <!-- NOVO SELETOR DE ARQUIVO -->
+                <div class="form-group">
+                    <label>Selecione o arquivo que deseja editar:</label>
+                    <select id="json_file_selector" onchange="loadSelectedJsonFile()">
+                        <option value="templates">Templates (templates.json)</option>
+                        <option value="settings">Configurações da Tela (settings.json)</option>
+                        <option value="asset_mapping">De/Para de Ativos (asset_mapping.json)</option>
+                    </select>
+                </div>
+
+                <div id="jsoneditor_container" style="width: 100%; height: 350px; border: 1px solid #ccc; border-radius: 6px;"></div>
+                
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <button onclick="saveCurrentJsonFile()" style="background-color: #28a745;">💾 Salvar Arquivo</button>
+                    <button onclick="loadSelectedJsonFile()" style="background-color: #6c757d;">🔄 Recarregar</button>
+                </div>
+                <div id="editor_status" style="margin-top: 10px; font-size: 13px; font-weight: bold;"></div>
+            </div>
+        </section>
+
+        <!-- ABA 2: PDFs -->
+        <section id="tab-pdf" class="tab-content">
+            <div class="card">
+                <h2>Processar Pasta de PDFs</h2>
+                <div class="row">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Diretório:</label>
+                        <div style="display: flex; gap: 5px;">
+                            <input type="text" id="folder_path" placeholder="/Users/user/Notas" onchange="loadFiles()">
+                            <button type="button" class="btn-secondary" onclick="selectFolderOnly()">📁</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="background: #eef; padding: 10px; border-radius: 6px; margin-top: 15px;">
+                    <label>O que você está processando? (Template)</label>
+                    <select id="pdf_action_template" onchange="loadFiles()"></select>
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                    <button onclick="loadFiles()">🔍 Atualizar Lista</button>
+                    <button onclick="openPagePreview()" style="background-color: #6c757d;">👁️ Pré-visualizar Páginas</button>
+                    <button onclick="openPromptEditor()" style="background-color: #6c757d;">📝 Editar Prompt da IA</button>
+                    <button id="btn_process_pdf" onclick="processSelectedFiles()" disabled style="background-color: #28a745;">▶️ Processar Selecionados</button>
+                </div>
+                <div class="file-list-container">
+                    <table id="file_table" style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                        <thead>
+                            <tr>
+                                <th style="padding: 8px; width: 30px;"><input type="checkbox" id="select_all" onchange="toggleSelectAll()"></th>
+                                <th style="padding: 8px;">Arquivo</th>
+                                <th style="padding: 8px; width: 100px;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="file_list_body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA 3: TEXTO LIVRE -->
+        <section id="tab-text" class="tab-content">
+            <div class="card">
+                <h2>Processar Texto Livre</h2>
+                <div class="form-group" style="background: #eef; padding: 10px; border-radius: 6px;">
+                    <label>O que você está processando? (Template)</label>
+                    <select id="text_action_template"></select>
+                </div>
+
+                <div class="form-group">
+                    <label>Cole o texto para ser processado:</label>
+                    <textarea id="raw_text" placeholder="Cole o texto aqui..." style="height: 300px;"></textarea>
+                </div>
+                <button onclick="processRawText()" style="background-color: #17a2b8;">📝 Processar Texto</button>
+            </div>
+        </section>
+    </main>
+
+    <section class="result-area">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+            <h2 style="margin: 0;">Resultado</h2>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <!-- Checkbox de Cabeçalho -->
+                <label style="font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 5px; margin: 0;">
+                    <input type="checkbox" id="include_header" checked onchange="toggleHeaders()" style="width: auto; margin: 0;"> 
+                    Incluir Cabeçalho
+                </label>
+            </div>
+        </div>
+        
+        <div id="execution_msg" style="font-size: 13px; color: #555; margin-bottom: 15px; font-weight: bold;"></div>
+        <div id="results_container"></div>
+    </section>
+    
+    <!-- Modal de Seleção de Páginas -->
+    <dialog id="page_preview_modal" style="border: none; border-radius: 10px; padding: 20px; width: 80%; max-width: 800px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="margin: 0;">Selecione as Páginas</h3>
+            <button onclick="document.getElementById('page_preview_modal').close()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #999;">&times;</button>
+        </div>
+        
+        <div class="form-group">
+            <label>Marque as páginas que contenham a tabela (Ctrl/Cmd + Clique para múltiplas):</label>
+            <select id="pages_multiselect" multiple style="height: 100px;" onchange="updatePreviewText()"></select>
+        </div>
+
+        <div class="form-group">
+            <label>Pré-visualização da Página Selecionada:</label>
+            <textarea id="page_text_preview" readonly style="height: 250px; font-family: monospace; font-size: 12px;"></textarea>
+        </div>
+        
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+            <button onclick="document.getElementById('page_preview_modal').close()" style="background-color: #6c757d;">Cancelar</button>
+            <button onclick="clearPageNumbers()" style="background-color: #d9534f;">🗑️ Limpar (PDF Inteiro)</button>
+            <button onclick="saveSelectedPages()" style="background-color: #28a745;">💾 Salvar no Template</button>
+        </div>
+    </dialog>
+
+    <!-- Modal para editar o MD -->
+    <dialog id="prompt_editor_modal" style="border: none; border-radius: 10px; padding: 20px; width: 80%; max-width: 800px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+            <h3 style="margin: 0;">Editar Instruções da IA</h3>
+            <button onclick="document.getElementById('prompt_editor_modal').close()" style="background: none; border: none; font-size: 20px; cursor: pointer;">&times;</button>
+        </div>
+        <textarea id="prompt_md_textarea" style="width: 100%; height: 400px; font-family: monospace; font-size: 14px; padding: 10px;"></textarea>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;">
+            <button onclick="document.getElementById('prompt_editor_modal').close()" style="background-color: #6c757d;">Cancelar</button>
+            <button onclick="savePromptMd()" style="background-color: #28a745;">💾 Salvar Prompt</button>
+        </div>
+    </dialog>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

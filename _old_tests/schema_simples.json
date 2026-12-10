@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "properties": {
+    "transacoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ativo": {
+            "type": "string",
+            "description": "Nome do ativo (ex: PETROBRAS PN N2, VALE ON NM)"
+          },
+          "data": {
+            "type": "string",
+            "description": "Data da transação no formato DD/MM/AAAA"
+          },
+          "c_v": {
+            "type": "string",
+            "enum": ["C", "V"],
+            "description": "C para compra, V para venda"
+          },
+          "quantidade": {
+            "type": "integer",
+            "description": "Quantidade negociada"
+          },
+          "valor": {
+            "type": "number",
+            "description": "Valor total da operação (sem formatação de moeda)"
+          }
+        },
+        "required": ["ativo", "data", "c_v", "quantidade", "valor"]
+      }
+    }
+  },
+  "required": ["transacoes"]
+}

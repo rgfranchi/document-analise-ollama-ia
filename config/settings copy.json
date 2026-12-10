@@ -1,0 +1,63 @@
+{
+    "folder_path": "/Users/macmini2026/Downloads",
+    "pdf_password": "",
+    "file_regex": ".*\\.pdf",
+    "global_format": {
+        "float_separator": ","
+    },
+    "processed_files": [
+        "NotaNegociacao-15465444-01-10-2026-0-1.pdf",
+        "NotaNegociacao-15465444-01-12-2026-0.pdf",
+        "NotaNegociacao-15465444-02-09-2026-0.pdf",
+        "NotaNegociacao-15465444-02-10-2026-0.pdf",
+        "NotaNegociacao-15465444-03-08-2026-0.pdf",
+        "NotaNegociacao-15465444-03-09-2026-0.pdf",
+        "NotaNegociacao-15465444-04-08-2026-0.pdf",
+        "NotaNegociacao-15465444-04-09-2026-0.pdf",
+        "NotaNegociacao-15465444-06-07-2026-0.pdf",
+        "NotaNegociacao-15465444-07-07-2026-0.pdf",
+        "NotaNegociacao-15465444-07-10-2026-0.pdf",
+        "NotaNegociacao-15465444-14-09-2026-0.pdf",
+        "NotaNegociacao-15465444-15-07-2026-0.pdf",
+        "NotaNegociacao-15465444-15-09-2026-0.pdf",
+        "NotaNegociacao-15465444-16-09-2026-0.pdf",
+        "NotaNegociacao-15465444-19-10-2026-0.pdf",
+        "NotaNegociacao-15465444-21-09-2026-0.pdf",
+        "NotaNegociacao-15465444-22-07-2026-0.pdf",
+        "NotaNegociacao-15465444-22-09-2026-0.pdf",
+        "NotaNegociacao-15465444-24-06-2026-0.pdf",
+        "NotaNegociacao-15465444-25-11-2026-0.pdf",
+        "NotaNegociacao-15465444-26-10-2026-0.pdf",
+        "NotaNegociacao-15465444-26-11-2026-0.pdf",
+        "NotaNegociacao-15465444-29-06-2026-0.pdf",
+        "NotaNegociacao-15465444-30-06-2026-0.pdf",
+        "NotaNegociacao-15465444-30-07-2026-0.pdf",
+        "NotaNegociacao-15465444-02-12-2026-0_1.pdf",
+        "NotaNegociacao-15465444-02-12-2026-0.pdf",
+        "NotaNegociacao-12050179-07-12-2026-0.pdf"
+    ],
+    "templates": {
+        "pdf": {
+            "label": "Documentos PDF",
+            "templates": [
+                {
+                    "id": "nota_corretagem",
+                    "name": "Nota de Corretagem"
+                },
+                {
+                    "id": "carteira_dividendos",
+                    "name": "Carteira de Dividendos"
+                }
+            ]
+        },
+        "texto": {
+            "label": "Texto Livre",
+            "templates": [
+                {
+                    "id": "email_cripto",
+                    "name": "E-mail Mercado Bitcoin"
+                }
+            ]
+        }
+    }
+}

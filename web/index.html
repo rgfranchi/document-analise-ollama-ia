@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Document Extractor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jedison.css">
+    <link rel="stylesheet" href="css/dialog.css">
+    <link rel="stylesheet" href="css/config-menu.css">
+    <!-- <link rel="stylesheet" href="css/jsoneditor.css"> -->
+    <link rel="stylesheet" href="vendor/fontawesome-free-6.7.2-web/css/all.min.css">
+    <script src="vendor/tailwind/tailwind.js"></script>
+    <script src="vendor/jedison/jedison.umd.js"></script>
+    <link href="vendor/jsoneditor/jsoneditor.min.css" rel="stylesheet" type="text/css">
+    <script src="vendor/jsoneditor/jsoneditor.min.js"></script>
+</head>
+<body>
+    <!-- Barra de título customizada -->
+    <div class="title-bar pywebview-drag-region">
+        <div class="traffic-lights">
+            <div class="mac-btn close" onclick="window.pywebview.api.window_close()"></div>
+            <div class="mac-btn minimize" onclick="window.pywebview.api.window_minimize()"></div>
+            <div class="mac-btn maximize" onclick="window.pywebview.api.window_toggle_fullscreen()"></div>
+        </div>
+        <!-- ÍCONE NA BARRA DE TÍTULO -->
+        <div class="title-text">
+            <span style="margin-right: 8px;">🤖</span> Document Extractor
+        </div>
+    </div>
+
+    <!-- Header Unificado -->
+    <header class="main-header">
+        <!-- Menu à esquerda -->
+        <nav class="tab-bar">
+            <button class="tab-btn" data-tab="tab-text">Texto</button>
+            <button class="tab-btn" data-tab="tab-pdf">PDFs</button>
+            <button class="tab-btn" data-tab="tab-config">Configurações</button>
+        </nav>
+        <!-- Seletor de IA à direita -->
+        <div class="global-ai-bar">
+            <label for="ai_model">Modelo IA:</label>
+            <select id="ai_model">
+                <option value="qwen2.5:14b" selected>qwen2.5:14b</option>
+            </select>
+        </div>
+    </header>
+
+    <!-- Contêiner onde as abas serão injetadas -->
+    <main class="container" id="tabs-container">
+        <!-- O conteúdo será carregado dinamicamente pelo JS -->
+    </main>
+
+    <!-- Contêiner onde os modais serão injetados -->
+    <div id="modals-container">
+        <!-- Carregado dinamicamente -->
+    </div>
+
+    <!-- Módulos de API e UI -->
+    <script src="js/api.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/ui.js"></script>
+
+    <!-- Editores (Precisam vir depois do UI) -->
+    <script src="js/template_editor.js"></script>
+    <script src="js/schema_editor.js"></script>
+    <script src="js/prompt_editor.js"></script>
+    
+    <!-- Gerenciadores de fluxo -->
+    <script src="js/file_manager.js"></script>
+    <script src="js/text_manager.js"></script>
+
+    <!-- Inicializador (Por último) -->
+    <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!-- Modal de Seleção de Páginas -->
+<dialog id="page_preview_modal" style="border: none; border-radius: 10px; padding: 20px; width: 80%; max-width: 800px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+        <h3 style="margin: 0;">Selecione as Páginas</h3>
+        <button onclick="document.getElementById('page_preview_modal').close()" style="background: none; border: none; font-size: 20px; cursor: pointer; color: #999;">&times;</button>
+    </div>
+    
+    <div class="form-group">
+        <label>Marque as páginas que contenham a tabela (Ctrl/Cmd + Clique):</label>
+        <select id="pages_multiselect" multiple style="height: 100px;" onchange="updatePreviewText()"></select>
+    </div>
+
+    <div class="form-group">
+        <label>Pré-visualização:</label>
+        <textarea id="page_text_preview" readonly style="height: 250px; font-family: monospace; font-size: 12px;"></textarea>
+    </div>
+    
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button onclick="document.getElementById('page_preview_modal').close()" style="background-color: #6c757d;">Cancelar</button>
+        <button onclick="clearPageNumbers()" style="background-color: #d9534f;">🗑️ Limpar (PDF Inteiro)</button>
+        <button onclick="saveSelectedPages()" style="background-color: #28a745;">💾 Salvar no Template</button>
+    </div>
+</dialog>
+
+<!-- Modal do Editor de Prompt -->
+<dialog id="prompt_editor_modal">
+    <div class="modal-header">
+        <h3>📝 Editor de Prompts (.md)</h3>
+        <button class="btn-close" onclick="document.getElementById('prompt_editor_modal').close()">&times;</button>
+    </div>
+    
+    <div class="modal-body" style="display: flex; flex-direction: column; height: 100%;">
+        <!-- Seletor de Arquivos e Botão Novo -->
+        <div style="display: flex; gap: 10px; margin-bottom: 15px; align-items: flex-end;">
+            <div style="flex: 1;">
+                <label style="font-size: 13px; font-weight: 600;">Arquivo de Prompt:</label>
+                <select id="prompt_file_selector" onchange="loadPromptFile(this.value)" style="width: 100%; padding: 8px;">
+                    <!-- Preenchido via JS -->
+                </select>
+            </div>
+            <div>
+                <button onclick="createNewPromptFile()" style="background-color: #17a2b8;">➕ Novo</button>
+            </div>
+        </div>
+
+        <!-- Área de Texto -->
+        <div style="flex: 1; display: flex; flex-direction: column; min-height: 0;">
+            <label style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Conteúdo do Prompt:</label>
+            <textarea id="prompt_md_textarea" style="flex: 1; font-family: monospace; font-size: 13px; padding: 10px; resize: none; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+        </div>
+        
+        <div id="prompt_status" style="margin-top: 10px; font-size: 13px; font-weight: bold;"></div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 15px;">
+            <button onclick="document.getElementById('prompt_editor_modal').close()" style="background-color: #6c757d;">Cancelar</button>
+            <button onclick="savePromptMd()" style="background-color: #28a745;">💾 Salvar Prompt</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- Modal de Avisos de Validação -->
+<dialog id="warnings_modal" style="border: none; border-radius: 10px; padding: 20px; width: 80%; max-width: 600px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);">
+    <h3 style="margin-top: 0; color: #d9534f;">⚠️ Avisos de Validação</h3>
+    <ul id="warnings_list" style="font-size: 14px; line-height: 1.6;"></ul>
+    <div style="display: flex; justify-content: flex-end; margin-top: 15px;">
+        <button onclick="document.getElementById('warnings_modal').close()">Fechar</button>
+    </div>
+</dialog>
+
+
+<!-- Modal de Log da IA -->
+<dialog id="log_modal">
+    <div class="modal-header">
+        <h3>🐞 Log de Execução</h3>
+        <button class="btn-close" onclick="document.getElementById('log_modal').close()">&times;</button>
+    </div>
+    
+    <div class="modal-body" style="display: flex; flex-direction: column;">
+        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+            <div style="flex: 1;">
+                <label style="font-size: 13px; font-weight: 600;">Tempo de Execução:</label>
+                <input type="text" id="log_time" readonly style="width: 100%; background: #f4f4f9; padding: 8px; border-radius: 4px; border: 1px solid #ccc;">
+            </div>
+        </div>
+
+        <!-- AQUI: Adicionamos flex: 1 para os textareas ocuparem o resto da altura -->
+        <div style="display: flex; gap: 15px; flex: 1; min-height: 0;">
+            <div style="flex: 1; display: flex; flex-direction: column;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Entrada (Texto para a IA):</label>
+                <textarea id="log_input" readonly style="flex: 1; font-family: monospace; font-size: 12px; resize: none; border: 1px solid #ccc; border-radius: 4px; padding: 10px;"></textarea>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column;">
+                <label style="font-size: 13px; font-weight: 600; margin-bottom: 5px;">Saída (JSON da IA):</label>
+                <textarea id="log_output" readonly style="flex: 1; font-family: monospace; font-size: 12px; resize: none; border: 1px solid #ccc; border-radius: 4px; padding: 10px;"></textarea>
+            </div>
+        </div>
+    </div>
+</dialog>

@@ -1,0 +1,43 @@
+{
+  "NotaNegociacao.txt": {
+    "cliente": {
+      "cpf_cnpj_cvm_cob": "297.406.388-80",
+      "codigo_cliente": "12050179",
+      "complemento_nome": "P. Vinc",
+      "nome": "RAFAEL GUERRA FRANCHI"
+    },
+    "nota_negociacao": {
+      "nr_nota": "149651253",
+      "folha": "1",
+      "data_pregao": "24/11/2026",
+      "endereco": "AVENIDA PROFESSOR FRANCISCO MO, 4886 - APTO 188 - VILA SONIA, 05520-200 SAO PAULO - SP",
+      "cnpj": "15.107.963/0001-66",
+      "codigo_cliente": "12050179"
+    },
+    "negocios_realizados": [
+      {
+        "c_v": "1-BOVESPA",
+        "data_transacao": "24/11/2026",
+        "especificacao_titulo": "PETROBRAS PN N2",
+        "quantidade": "10",
+        "preco": "40,71",
+        "valor": "407,10",
+        "d_c": "D"
+      },
+      {
+        "c_v": "1-BOVESPA",
+        "data_transacao": "24/11/2026",
+        "especificacao_titulo": "PETROBRAS PN N2",
+        "quantidade": "10",
+        "preco": "40,71",
+        "valor": "407,10",
+        "d_c": "D"
+      }
+    ],
+    "resumo_financeiro": {
+      "total_transacoes": "1.256,70",
+      "valor_total": "1.256,70",
+      "taxa_servico": "0,09"
+    }
+  }
+}

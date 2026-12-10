@@ -1,0 +1,37 @@
+{
+  "pdf": {
+    "label": "Documentos PDF",
+    "templates": {
+      "nota_corretagem": {
+        "name": "Nota de Corretagem",
+        "file_regex": "NotaNegociacao.*\\.pdf",
+        "pdf_password": "880",
+        "prompt_file": "nota_corretagem.md",
+        "schema_file": "nota_corretagem_schema.json",
+        "output_file": "base_output.json"
+      },
+      "carteira_dividendos": {
+        "name": "Carteira de Dividendos",
+        "file_regex": "Carteira.*\\.pdf",
+        "pdf_password": "",
+        "prompt_file": "carteira_dividendos.md",
+        "schema_file": "dividendos_schema.json",
+        "output_file": "dividendo_output.json",
+        "page_numbers": [
+          3
+        ]
+      }
+    }
+  },
+  "texto": {
+    "label": "Texto Livre",
+    "templates": {
+      "email_cripto": {
+        "name": "E-mail Mercado Bitcoin",
+        "prompt_file": "email_cripto.md",
+        "schema_file": "texto_mercado_bitcoin_schema.json",
+        "output_file": "texto_mercado_bitcoin_output.json"
+      }
+    }
+  }
+}

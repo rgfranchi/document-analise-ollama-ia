@@ -1,0 +1,65 @@
+/* =========================================
+   LAYOUT DE CONFIGURAÇÕES (SIDEBAR)
+   ========================================= */
+.config-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start; /* Alinha o menu e o conteúdo ao topo */
+    margin-bottom: 20px; 
+}
+
+.config-sidebar {
+    width: 220px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    /* Permite que o menu acompanhe a rolagem se o conteúdo for muito grande */
+    position: sticky;
+    top: 100px; 
+}
+
+.config-sidebar h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: #888;
+    margin: 10px 0 5px 10px;
+    letter-spacing: 0.5px;
+}
+
+.config-menu-item {
+    background: transparent !important;
+    color: #333 !important;
+    text-align: left !important;
+    padding: 10px 15px !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    border: none !important;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+}
+
+.config-menu-item:hover {
+    background: #f4f4f9 !important;
+}
+
+.config-menu-item.active {
+    background: #eef5ff !important;
+    color: #007bff !important;
+    font-weight: 600 !important;
+}
+
+.config-content {
+    flex: 1;
+    overflow-y: visible; 
+    min-width: 0; /* Impede que o flexbox estoure a tela */
+}
+
+.config-panel {
+    height: auto; 
+}

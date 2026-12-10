@@ -1,0 +1,69 @@
+/* =========================================
+   JSONEDITOR (ÁRVORE)
+   ========================================= */
+
+/* 1. Remove a influência do FontAwesome */
+#jsoneditor_container i,
+#jsoneditor_container .fa,
+#jsoneditor_container .fas,
+#jsoneditor_container .fa-solid {
+    font-family: inherit !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    display: inline !important;
+}
+
+/* 2. Força o uso do SVG original e aplica cor preta pura */
+#jsoneditor_container .jsoneditor-icon {
+    background-image: url('../vendor/jsoneditor/img/jsoneditor-icons.svg') !important;
+    background-repeat: no-repeat !important;
+    display: inline-block !important;
+    width: 16px !important;
+    height: 16px !important;
+    
+    font-family: inherit !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    color: transparent !important; 
+    
+    opacity: 1 !important;
+    filter: brightness(0) !important; 
+}
+
+/* 3. Garante que o container e os menus tenham fundo claro */
+#jsoneditor_container .jsoneditor {
+    color-scheme: light !important;
+    border: none !important;
+    height: 100% !important;
+}
+
+#jsoneditor_container .jsoneditor-menu {
+    background-color: #f4f4f9 !important;
+    border-bottom: 1px solid #ddd !important;
+}
+
+#jsoneditor_container .jsoneditor-tree {
+    background-color: #fff !important;
+}
+
+/* 4. Ajusta o visual dos botões no menu */
+#jsoneditor_container .jsoneditor-menu button {
+    background-color: #fff !important;
+    border: 1px solid #ddd !important;
+    border-radius: 4px !important;
+    margin: 4px !important;
+    padding: 4px 8px !important;
+    font-size: 13px !important;
+    color: #333 !important;
+}
+
+#jsoneditor_container .jsoneditor-menu button:hover {
+    background-color: #e0e0e0 !important;
+}
+
+/* 5. Ajusta a barra de status inferior */
+#jsoneditor_container .jsoneditor-statusbar {
+    background-color: #f4f4f9 !important;
+    border-top: 1px solid #ddd !important;
+    color: #666 !important;
+}

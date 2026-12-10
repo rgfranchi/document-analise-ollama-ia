@@ -1,0 +1,5 @@
+llm:
+  base_url: "http://localhost:11434"
+  model: "qwen3:8b"  # ou o modelo que você tem, ex: qwen2.5-coder:14b
+  api_key: "local"
+  temperature: 0.2

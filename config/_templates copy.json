@@ -1,0 +1,292 @@
+{
+  "pdf": {
+    "label": "Documentos PDF",
+    "templates": {
+      "nota_corretagem": {
+        "name": "Nota de Corretagem",
+        "file_regex": "NotaNegociacao.*\\.pdf",
+        "pdf_password": "880",
+        "prompt_file": "nota_corretagem.md",
+        "fields_schema": {
+          "type": "object",
+          "properties": {
+            "corretora": {
+              "type": "string"
+            },
+            "transacoes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ativo": {
+                    "type": "string"
+                  },
+                  "data": {
+                    "type": "string"
+                  },
+                  "d_c": {
+                    "type": "string",
+                    "enum": [
+                      "D",
+                      "C"
+                    ]
+                  },
+                  "quantidade": {
+                    "type": "integer"
+                  },
+                  "preco_unitario": {
+                    "type": "number"
+                  },
+                  "valor": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "ativo",
+                  "data",
+                  "d_c",
+                  "quantidade",
+                  "valor",
+                  "preco_unitario"
+                ]
+              }
+            }
+          },
+          "required": [
+            "corretora",
+            "transacoes"
+          ]
+        },
+        "output_config": {
+          "array_key": "transacoes",
+          "columns": [
+            {
+              "header": "ATIVO",
+              "key": "ativo",
+              "type": "map_asset"
+            },
+            {
+              "header": "DATA",
+              "key": "data",
+              "type": "string"
+            },
+            {
+              "header": "VALOR",
+              "key": "valor",
+              "type": "float",
+              "decimals": 2
+            },
+            {
+              "header": "QTD",
+              "key": "quantidade",
+              "type": "integer"
+            }
+          ],
+          "row_conditions": {
+            "quantidade": {
+              "source": "d_c",
+              "equals": "C",
+              "action": "* -1"
+            },
+            "valor": {
+              "source": "d_c",
+              "equals": "D",
+              "action": "* -1"
+            }
+          },
+          "group_by": [
+            "data",
+            "ativo"
+          ],
+          "aggregations": {
+            "valor": {
+              "operation": "sum"
+            },
+            "quantidade": {
+              "operation": "sum"
+            }
+          },
+          "column_transforms": {
+            "ativo": {
+              "type": "map_asset"
+            }
+          }
+        }
+      },
+      "carteira_dividendos": {
+        "name": "Carteira de Dividendos",
+        "file_regex": "Carteira.*\\.pdf",
+        "pdf_password": "",
+        "prompt_file": "carteira_dividendos.md",
+        "fields_schema": {
+          "type": "object",
+          "properties": {
+            "acoes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "acao": {
+                    "type": "string"
+                  },
+                  "companhia": {
+                    "type": "string"
+                  },
+                  "preco_alvo": {
+                    "type": "number"
+                  },
+                  "peso": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "acao",
+                  "companhia",
+                  "preco_alvo",
+                  "peso"
+                ]
+              }
+            }
+          },
+          "required": [
+            "acoes"
+          ]
+        },
+        "output_config": {
+          "array_key": "acoes",
+          "columns": [
+            {
+              "header": "AÇÃO",
+              "key": "acao",
+              "type": "string"
+            },
+            {
+              "header": "COMPANHIA",
+              "key": "companhia",
+              "type": "string"
+            },
+            {
+              "header": "PREÇO ALVO",
+              "key": "preco_alvo",
+              "type": "float",
+              "decimals": 2
+            },
+            {
+              "header": "PESO (%)",
+              "key": "peso",
+              "type": "float",
+              "decimals": 2
+            }
+          ]
+        }
+      }
+    }
+  },
+  "texto": {
+    "label": "Texto Livre",
+    "templates": {
+      "email_cripto": {
+        "name": "E-mail Mercado Bitcoin",
+        "prompt_file": "email_cripto.md",
+        "fields_schema": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "string"
+            },
+            "ativo": {
+              "type": "string"
+            },
+            "quantidade": {
+              "type": "number"
+            },
+            "preco_unitario": {
+              "type": "number"
+            },
+            "valor": {
+              "type": "number"
+            },
+            "operacao": {
+              "type": "string",
+              "enum": [
+                "COMPRA",
+                "VENDA"
+              ]
+            }
+          },
+          "required": [
+            "data",
+            "ativo",
+            "quantidade",
+            "preco_unitario",
+            "valor",
+            "operacao"
+          ]
+        },
+        "output_config": {
+          "array_key": "",
+          "columns": [
+            {
+              "header": "Dt Execução",
+              "key": "data",
+              "type": "string"
+            },
+            {
+              "header": "Dt Vencimento",
+              "key": "",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "header": "SIGLA",
+              "key": "ativo",
+              "type": "string"
+            },
+            {
+              "header": "Ativo",
+              "key": "",
+              "type": "string",
+              "default": ""
+            },
+            {
+              "header": "Valor Liq (Conta)",
+              "key": "valor",
+              "type": "float",
+              "decimals": 2
+            },
+            {
+              "header": "Ajustes (Taxa)",
+              "key": "",
+              "type": "string",
+              "default": "0,00"
+            },
+            {
+              "header": "Preço",
+              "key": "preco_unitario",
+              "type": "float",
+              "decimals": 2
+            },
+            {
+              "header": "Quantidade %",
+              "key": "quantidade",
+              "type": "float",
+              "decimals": 8
+            }
+          ],
+          "row_conditions": {
+            "valor": {
+              "source": "operacao",
+              "equals": "COMPRA",
+              "action": "* -1"
+            },
+            "quantidade": {
+              "source": "operacao",
+              "equals": "VENDA",
+              "action": "* -1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+<section id="tab-pdf" class="tab-content">
+    <div class="card">
+        <h2>Processar Pasta de PDFs</h2>
+        
+        <!-- Linha 1: Diretório de Origem -->
+        <div class="form-group" style="margin-bottom: 10px;">
+            <label>Diretório de Origem:</label>
+            <div style="display: flex; gap: 5px;">
+                <input type="text" id="folder_path" placeholder="/Users/user/Notas" onchange="loadFiles()" readonly style="flex: 1; background-color: #f8f9fa;">
+                <button type="button" class="btn-secondary" onclick="selectFolderOnly()" style="width: auto; padding: 10px 15px;">📁</button>
+            </div>
+        </div>
+
+        <!-- Linha 2: Pasta de Destino -->
+        <div class="form-group" style="margin-bottom: 15px;">
+            <label>Pasta de Destino (Mover):</label>
+            <div style="display: flex; gap: 5px;">
+                <input type="text" id="destination_folder" placeholder="Selecione a pasta de destino..." readonly style="flex: 1; background-color: #f8f9fa;">
+                <button onclick="selectDestinationFolder()" class="btn-secondary" style="width: auto; padding: 10px 15px;">📁</button>
+                <button onclick="moveSelectedFiles()" style="background-color: #ff9800; color: white; width: auto; padding: 10px 15px;">📦 Mover</button>
+            </div>
+        </div>
+
+        <!-- Linha 3: Seleção de Template -->
+        <div class="form-group" style="background: #eef; padding: 10px; border-radius: 6px; margin-bottom: 15px;">
+            <label>O que você está processando? (Template)</label>
+            <select id="pdf_action_template" onchange="loadFiles()"></select>
+        </div>
+
+        <!-- Linha 4: Botões de Ação -->
+        <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+            <button onclick="loadFiles()" style="flex: 1;">🔍 Atualizar Lista</button>
+            <button onclick="openPagePreview()" style="background-color: #6c757d; flex: 1;">👁️ Pré-visualizar</button>
+            <button id="btn_process_pdf" onclick="processSelectedFiles()" disabled style="background-color: #28a745; flex: 1;">▶️ Processar Selecionados</button>
+        </div>
+
+        <!-- Lista de Arquivos -->
+        <div class="file-list-container">
+            <table id="file_table" style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <thead>
+                    <tr>
+                        <th style="padding: 8px; width: 30px;"><input type="checkbox" id="select_all" onchange="toggleSelectAll()"></th>
+                        <th style="padding: 8px;">Arquivo</th>
+                        <th style="padding: 8px; width: 100px;">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="file_list_body"></tbody>
+            </table>
+        </div>
+    </div>
+</section>

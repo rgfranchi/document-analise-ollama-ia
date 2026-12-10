@@ -1,0 +1,169 @@
+Negociações
+Negócios realizados
+Q Negociação
+C/V Tipo mercado
+Prazo Especificação do título
+Obs. (*) Quantidade
+Preço / Ajuste
+Valor Operação / Ajuste
+D/C
+1-BOVESPA
+C
+FRACIONARIO
+PETROBRAS          PN N2
+@
+10
+40,71
+407,10
+D
+1-BOVESPA
+C
+FRACIONARIO
+VALE          ON NM
+@
+15
+56,64
+849,60
+D
+NOTA DE NEGOCIAÇÃO
+Nr. nota
+149651253
+Folha
+1
+Data pregão
+24/11/2026
+CLEAR CTVM S/A
+Avenida Ataulfo de Paiva, 153 - Sala 201 Leblon
+22440-032
+Rio de Janeiro - RJ
+Tel. +55 11 4003-6245   Fax:
+Internet: https://corretora.clear.com.br/ SAC: 0800-77-40404
+e-mail:
+C.N.P.J: 15.107.963/0001-66
+Carta Patente:
+Ouvidoria: Tel. 0800-722-3730
+e-mail ouvidoria:
+Cliente
+12050179
+RAFAEL GUERRA FRANCHI
+AVENIDA PROFESSOR FRANCISCO MO, 4886 - APTO 188 -
+VILA SONIA
+Tel. (19) 99675-
+8282
+05520-200 SAO PAULO - SP
+Participante destino do repasse
+-
+Cliente
+0
+Valor
+Banco
+Agência
+Conta corrente
+Acionista
+Administrador
+297.406.388-80
+C.P.F./C.N.P.J/C.V.M./C.O.B.
+Código cliente
+ 3-5   12050179 
+Assessor
+13087
+Custodiante
+C.I
+N
+Complemento nome
+P. Vinc
+N
+0,00
+0,00
+1.256,70
+0,00
+0,00
+0,00
+0,00
+1.256,70
+Resumo dos Negócios
+Debêntures 
+Vendas à vista 
+Compras à vista 
+Opções - compras 
+Opções - vendas 
+Operações à termo 
+Valor das oper. c/ títulos públ. (v. nom.) 
+Valor das operações 
+Especificações diversas
+A coluna Q indica liquidação no Agente do Qualificado.
+(*) Observações
+A - Posição futuro
+T - Liquidação pelo Bruto
+2 - Corretora ou pessoa vinculada atuou na
+contra parte.
+C - Clubes e fundos de Ações
+I - POP
+# - Negócio direto
+P - Carteira Própria
+8 - Liquidação Institucional
+H - Home Broker
+D - Day Trade
+X - Box
+F - Cobertura
+Y - Desmanche de Box
+B - Debêntures
+L - Precatório
+1.256,98
+Total CBLC
+D
+1.256,70
+Valor líquido das operações
+D
+0,28
+Taxa de liquidação
+D
+0,00
+Taxa de Registro
+ 
+0,09
+Total Bovespa / Soma
+D
+0,00
+Taxa de termo/opções
+ 
+0,00
+Taxa A.N.A.
+ 
+0,06
+Emolumentos
+D
+0,03
+Taxa de Transf. de Ativos
+D
+ 
+0,00
+Total Custos / Despesas
+ 
+ 
+0,00
+Taxa Operacional
+ 
+0,00
+Execução
+ 
+0,00
+Taxa de Custódia
+0,00
+Impostos
+ 
+0,00
+I.R.R.F. s/ operações, base R$0,00
+0,00
+Outros
+ 
+1.257,07
+Líquido para 26/11/2026
+D
+Resumo Financeiro
+Clearing 
+Bolsa 
+Custos Operacionais
+Observação: (1) As operações a termo não são computadas no líquido da
+fatura.
+Capitais e regiões metropolitanas: +55 11 4003-6245 Demais localidades: 0800-880-3710 SAC: 0800-77-40404 Ouvidoria: 0800-722-3730

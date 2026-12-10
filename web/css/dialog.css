@@ -1,0 +1,84 @@
+/* =========================================
+   PADRONIZAÇÃO DE TODOS OS MODAIS (DIALOG)
+   ========================================= */
+dialog {
+    /* ... (regras de centralização que já fizemos) ... */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: #ffffff;
+    
+    width: 90%;
+    max-width: 900px;
+    
+    /* CORREÇÃO AQUI: Altura fixa para o modal não colapsar */
+    height: 80vh; 
+    max-height: 800px;
+    
+    overflow: hidden;
+    display: none;
+}
+
+/* Quando o modal estiver aberto (showModal) */
+dialog[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Fundo escuro atrás do modal */
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+}
+
+/* Header do Modal (onde fica o título e o botão fechar) */
+dialog .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eee;
+    background: #f4f4f9;
+    border-radius: 12px 12px 0 0;
+}
+
+dialog .modal-header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+/* O Botão de Fechar (X) */
+dialog .btn-close {
+    background: transparent !important;
+    border: none !important;
+    font-size: 24px !important;
+    line-height: 1 !important;
+    color: #888 !important;
+    cursor: pointer;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s;
+}
+
+dialog .btn-close:hover {
+    color: #d9534f !important;
+}
+
+/* Corpo do Modal */
+dialog .modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    flex: 1;
+}

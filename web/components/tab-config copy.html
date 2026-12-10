@@ -1,0 +1,61 @@
+<section id="tab-config" class="tab-content active">
+    <!-- Seção 1: Configurações do Sistema (Jedison) -->
+    <div class="card" style="margin-top: 15px;">
+        <h2>Editor de Configurações (Visual)</h2>
+        
+        <div class="form-group">
+            <label>Selecione o arquivo que deseja editar:</label>
+            <select id="json_file_selector" onchange="loadSelectedJsonFile()">
+                <option value="templates">Templates (templates.json)</option>
+                <option value="settings">Configurações da Tela (settings.json)</option>
+                <option value="asset_mapping">De/Para de Ativos (asset_mapping.json)</option>
+            </select>
+        </div>
+
+        <div id="jedison_container" style="min-height: 200px;"></div>
+        
+        <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <button onclick="saveCurrentJsonFile()" style="background-color: #28a745;">💾 Salvar Arquivo</button>
+            <button onclick="loadSelectedJsonFile()" style="background-color: #6c757d;">🔄 Recarregar</button>
+        </div>
+        <div id="editor_status" style="margin-top: 10px; font-size: 13px; font-weight: bold;"></div>
+    </div>
+
+    <!-- Seção 2: Editor de Schemas e Outputs (JSONEditor Antigo) -->
+    <div class="card" style="margin-top: 20px;">
+        <h2>Editor de Schemas da IA (Código)</h2>
+        
+        <div class="row" style="display: flex; gap: 15px; margin-bottom: 15px; align-items: flex-end;">
+            <!-- Seletor de Schemas -->
+            <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                <label>Schema da IA (O que extrair):</label>
+                <select id="schema_file_selector" onchange="loadSelectedSchemaFile('schema')">
+                    <option value="">Selecione um Schema...</option>
+                </select>
+            </div>
+            
+            <!-- Seletor de Outputs -->
+            <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                <label>Regras de Saída (Como formatar):</label>
+                <select id="output_file_selector" onchange="loadSelectedSchemaFile('output')">
+                    <option value="">Selecione um Output...</option>
+                </select>
+            </div>
+
+            <!-- Botões de Novo/Excluir -->
+            <div style="display: flex; gap: 5px;">
+                <button onclick="createNewSchemaFile()" style="background-color: #17a2b8; padding: 8px 12px;">➕ Novo</button>
+                <button onclick="deleteCurrentSchemaFile()" style="background-color: #d9534f; padding: 8px 12px;">🗑️ Excluir</button>
+            </div>
+        </div>
+
+        <!-- Container para o JSONEditor antigo (árvore) -->
+        <div id="jsoneditor_container" style="width: 100%; height: 500px; border: 1px solid #ccc; border-radius: 6px;"></div>
+        
+        <div style="margin-top: 15px; display: flex; gap: 10px;">
+            <button onclick="saveSelectedSchemaFile()" style="background-color: #28a745;">💾 Salvar Alterações</button>
+            <button onclick="reloadCurrentSchemaFile()" style="background-color: #6c757d;">🔄 Recarregar</button>
+        </div>
+        <div id="schema_status" style="margin-top: 10px; font-size: 13px; font-weight: bold;"></div>
+    </div>
+</section>

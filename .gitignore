@@ -1,0 +1,24 @@
+# Ambientes Virtuais
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+
+# Configurações locais e segredos (MUITO IMPORTANTE)
+config/settings.json
+config/asset_mapping.json
+config/schemas/
+config/prompts/
+
+# Arquivos do macOS
+.DS_Store
+
+# Logs
+*.log
