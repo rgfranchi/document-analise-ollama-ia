@@ -82,6 +82,7 @@ class FileController:
 
         all_items = []
         errors = []
+        detailed_log = [] 
         
         start_time = time.time() # Inicia o tempo
 
@@ -93,18 +94,21 @@ class FileController:
 
                 for page_num in pages_to_process:
                     text = DocumentService.extract_text_from_pages(full_path, effective_password, [page_num])
+
+                    # Guarda no log detalhado
+                    detailed_log.append(f"--- Lendo {file_name} (Página {page_num}) ---\n{text}\n")
+
                     page_data = self.ai.extract_data(text, template_data["prompt"], template_data["fields_schema"], model)
                     
                     array_key = template_data.get("output_config", {}).get("array_key", "")
+                    root_fields = template_data.get("output_config", {}).get("root_fields", [])
                     
                     if array_key and array_key in page_data:
-                        # Tenta pegar a corretora. Se não existir (ex: dividendos), usa o nome do template.
-                        corretora = page_data.get("corretora", template_data.get("name", "GERAL")).upper().strip()
-                        
                         for item in page_data[array_key]:
-                            # Só injeta a corretora se o campo existir no template de saída
-                            if "corretora" in [col["key"] for col in template_data["output_config"]["columns"]]:
-                                item["corretora"] = corretora
+                            # === INJEÇÃO GENÉRICA DOS ROOT FIELDS ===
+                            for field in root_fields:
+                                if field in page_data:
+                                    item[field] = page_data[field]
                             all_items.append(item)
                     else:
                         all_items.append(page_data)
@@ -114,8 +118,11 @@ class FileController:
             except Exception as e:
                 errors.append(f"{file_name}: {str(e)}")
 
+        # Junta todo o log em uma única string
+        final_log_input = "\n".join(detailed_log)
+        
         # Monta a resposta final usando o formatador
-        response = self.formatter.build_response(all_items, template_data, start_time, f"{len(file_names)} arquivos processados")
+        response = self.formatter.build_response(all_items, template_data, start_time, final_log_input)
         
         # Adiciona a mensagem de erro de arquivos, se houver
         if errors:
