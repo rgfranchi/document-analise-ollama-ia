@@ -3,7 +3,7 @@ import json
 import os
 
 from src.services.config_manager import ConfigManager
-from mocks.configs import DEFAULT_SETTINGS_MOCK
+from web.test.mocks.configs import DEFAULT_SETTINGS_MOCK
 
 
 @pytest.fixture

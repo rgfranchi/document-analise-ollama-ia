@@ -69,3 +69,22 @@ class MainController:
 
     def move_files(self, *args):
         return self.file_ctrl.move_files(*args) 
+
+    def open_test_window(self):
+        import webview
+        import os
+        
+        # Verifica se a janela de teste já está aberta para não abrir duplicado
+        for w in webview.windows:
+            if w.title == "Testes Unitários":
+                w.show()
+                return
+
+        # Cria a nova janela apontando para o arquivo test.html
+        # O caminho é relativo à pasta web/
+        webview.create_window(
+            title="Testes Unitários",
+            url="web/test/test.html",
+            width=1000,
+            height=800
+        )

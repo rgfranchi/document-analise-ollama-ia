@@ -4,7 +4,7 @@ import json
 from unittest.mock import patch, MagicMock, mock_open
 
 from src.services.document_service import DocumentService
-from mocks.configs import ASSET_MAPPING_MOCK
+from web.test.mocks.configs import ASSET_MAPPING_MOCK
 
 
 # --- Testes de Leitura de PDF (Mockando o PyMuPDF) ---

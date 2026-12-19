@@ -142,3 +142,8 @@ function reloadCurrentCodeFile() {
         }
     }
 }
+
+function runTests() {
+    // Chama a API do Python para abrir uma nova janela com os testes
+    window.pywebview.api.open_test_window();
+}

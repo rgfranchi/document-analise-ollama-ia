@@ -82,32 +82,33 @@ def test_delegation_settings_controller(main_controller):
     """
     main_controller.get_json_file("templates")
     main_controller.settings_ctrl.get_json_file.assert_called_once_with("templates")
-    
+
     main_controller.save_json_file("templates", {})
     main_controller.settings_ctrl.save_json_file.assert_called_once_with("templates", {})
-    
-    main_controller.get_prompt_md("pdf", "template")
-    main_controller.settings_ctrl.get_prompt_md.assert_called_once_with("pdf", "template")
-    
-    main_controller.save_prompt_md("pdf", "template", "conteudo")
-    main_controller.settings_ctrl.save_prompt_md.assert_called_once_with("pdf", "template", "conteudo")
+
+    main_controller.get_prompt_file("nota.md")                          # <-- 1 arg (filename)
+    main_controller.settings_ctrl.get_prompt_file.assert_called_once_with("nota.md")
+
+    main_controller.save_prompt_file("nota.md", "conteudo")             # <-- 2 args (filename, content)
+    main_controller.settings_ctrl.save_prompt_file.assert_called_once_with("nota.md", "conteudo")
 
 
 # --- TESTES DE CONTROLE DE JANELA ---
 
+@patch('src.controllers.main_controller.os._exit')
 @patch('src.controllers.main_controller.webview.windows')
-def test_window_controls(mock_windows, main_controller):
+def test_window_controls(mock_windows, mock_exit, main_controller):
     """
     Testa se os comandos de controle da janela chamam os métodos corretos do PyWebView.
     """
     mock_window = MagicMock()
     mock_windows.__getitem__.return_value = mock_window
-    
+
     main_controller.window_minimize()
     mock_window.minimize.assert_called_once()
-    
+
     main_controller.window_toggle_fullscreen()
     mock_window.toggle_fullscreen.assert_called_once()
-    
+
     main_controller.window_close()
-    mock_window.destroy.assert_called_once()
+    mock_exit.assert_called_once_with(0)   # <-- verifica que os._exit(0) foi chamado (mas mockado)

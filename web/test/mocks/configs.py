@@ -42,21 +42,43 @@ class MockConfigManager:
 TEMPLATE_NOTA_CORRETAGEM = {
     "name": "NOTA",
     "output_config": {
+        "array_key": "transacoes",
+        "root_fields": ["corretora"],
+        "group_by": ["data", "ativo"],
         "columns": [
-            {"header": "ATIVO", "key": "ativo", "type": "map_asset"},
+            {"header": "ATIVO", "key": "ativo", "type": "string"},
             {"header": "DATA", "key": "data", "type": "string"},
-            {"header": "QTD", "key": "quantidade", "type": "integer"},
-            {"header": "VALOR", "key": "valor", "type": "float", "decimals": 2}
+            {"header": "VALOR UNITÁRIO", "key": "valor_media", "type": "float", "decimals": 2,
+             "aggregation": {
+                 "operation": "weighted_avg",
+                 "numerator": "valor_total",
+                 "denominator": "quantidade",
+                 "decimals": 4,
+                 "abs": True
+             }},
+            {"header": "QTD", "key": "quantidade", "type": "integer",
+             "aggregation": {"operation": "sum"}},
+            {"header": "VALOR TOTAL", "key": "valor_total", "type": "float", "decimals": 2,"aggregation": {"operation": "sum"}, "hidden": True}
         ],
         "row_conditions": {
             "quantidade": {"source": "d_c", "equals": "C", "action": "* -1"},
-            "valor": {"source": "d_c", "equals": "D", "action": "* -1"}
+            "valor_total": {
+                "always": {"action": "abs"},
+                "source": "d_c",
+                "equals": "D",
+                "action": "* -1"
+            }
         },
-        "group_by": ["data", "ativo"],
-        "aggregations": {
-            "valor": {"operation": "sum"},
-            "quantidade": {"operation": "sum"}
-        }
+        "column_transforms": {
+            "ativo": {"type": "map_asset"}
+        },
+        "validations": [
+            {
+                "condition": "(valor_total > 0 and quantidade > 0) or (valor_total < 0 and quantidade < 0)",
+                "action": "mark_error",
+                "message": "Sinais invertidos (Verifique a IA)"
+            }
+        ]
     }
 }
 
@@ -145,3 +167,4 @@ TEMPLATE_FILE_CONTROLLER = {
         "array_key": "transacoes"
     }
 }
+

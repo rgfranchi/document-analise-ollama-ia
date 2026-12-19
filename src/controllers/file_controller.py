@@ -6,6 +6,9 @@ import shutil
 from datetime import datetime
 from src.services.document_service import DocumentService
 from src.services.template_service import TemplateService
+import logging
+logger = logging.getLogger(__name__)
+
 
 class FileController:
     def __init__(self, config_manager, ai_service, formatter_service):
@@ -16,7 +19,7 @@ class FileController:
 
     def select_folder(self):
         window = webview.windows[0]
-        result = window.create_file_dialog(webview.FOLDER_DIALOG)
+        result = window.create_file_dialog(webview.FileDialog.FOLDER)
         return result[0] if result else ""
 
     def list_files(self, folder_path: str, category: str, template_id: str):
@@ -33,7 +36,6 @@ class FileController:
         return {"status": "success", "files": file_list}
 
     def preview_pages(self, file_path: str, category: str, template_id: str):
-        # ... (lógica de preview permanece igual)
         try:
             template_data = self.template_service.get_template(category, template_id)
             if not template_data:
@@ -99,19 +101,30 @@ class FileController:
                     detailed_log.append(f"--- Lendo {file_name} (Página {page_num}) ---\n{text}\n")
 
                     page_data = self.ai.extract_data(text, template_data["prompt"], template_data["fields_schema"], model)
-                    
+
                     array_key = template_data.get("output_config", {}).get("array_key", "")
                     root_fields = template_data.get("output_config", {}).get("root_fields", [])
                     
                     if array_key and array_key in page_data:
-                        for item in page_data[array_key]:
-                            # === INJEÇÃO GENÉRICA DOS ROOT FIELDS ===
+                        transacoes = page_data[array_key]
+                        
+                        # Verifica se é uma lista (contrato do schema)
+                        if not isinstance(transacoes, list):
+                            errors.append(f"{file_name}: campo '{array_key}' não é uma lista")
+                            continue
+                        
+                        for item in transacoes:
+                            if not isinstance(item, dict):
+                                errors.append(f"{file_name}: item inválido em '{array_key}'")
+                                continue
+                            
                             for field in root_fields:
                                 if field in page_data:
                                     item[field] = page_data[field]
                             all_items.append(item)
                     else:
                         all_items.append(page_data)
+
 
                 self.config.add_processed_file(file_name)
                     

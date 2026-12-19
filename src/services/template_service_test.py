@@ -2,7 +2,7 @@ import pytest
 import json
 import os
 from src.services.template_service import TemplateService
-from mocks.configs import INDEX_TEMPLATES_MOCK
+from web.test.mocks.configs import INDEX_TEMPLATES_MOCK
 
 
 def test_load_templates_success(tmp_path):

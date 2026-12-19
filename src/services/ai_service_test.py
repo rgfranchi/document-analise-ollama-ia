@@ -5,8 +5,8 @@ import json
 # Importa o serviço que será testado
 from src.services.ai_service import AIService
 # Importa os mocks centralizados
-from mocks.texts import EMAIL_MERCADO_BITCOIN
-from mocks.configs import SCHEMA_EMAIL, PROMPT_EMAIL
+from web.test.mocks.texts import EMAIL_MERCADO_BITCOIN
+from web.test.mocks.configs import SCHEMA_EMAIL, PROMPT_EMAIL
 
 
 @pytest.fixture

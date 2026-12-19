@@ -14,7 +14,13 @@ async function loadFiles() {
     const template_id = document.getElementById('pdf_action_template').value;
     const tbody = document.getElementById('file_list_body');
     
-    if (!folder || !template_id) return;
+    console.log("DEBUG loadFiles - Folder:", folder);
+    console.log("DEBUG loadFiles - Template:", template_id);
+    console.log("DEBUG loadFiles - Tbody encontrado?", tbody !== null);
+
+    if (!folder || !template_id) {
+                console.log("DEBUG loadFiles - Abortado: Faltou folder ou template.");
+                return;}
     tbody.innerHTML = "<tr><td colspan='3'>Carregando...</td></tr>";
     
     const response = await API.listFiles(folder, "pdf", template_id);
@@ -108,6 +114,7 @@ async function processSelectedFiles() {
         
         if (response.status === 'success') {
             msgDiv.innerText = `✅ ${response.message}`;
+            console.log("DEBUG response.data:", response.data);
             renderDynamicBlocks(response.data, response.debug);
             loadFiles(); 
         } else {

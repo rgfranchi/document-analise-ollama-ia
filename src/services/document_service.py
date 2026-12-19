@@ -18,7 +18,7 @@ class DocumentService:
         text = ""
         for page in doc:
             text += page.get_text()
-        return text
+        return DocumentService.normalize_whitespace(text)
 
     @staticmethod
     def get_files_list(folder_path: str, regex_pattern: str) -> list:
@@ -36,7 +36,9 @@ class DocumentService:
             
         with open(mapping_path, "r", encoding="utf-8") as f:
             mapping = json.load(f)
-            
+
+        mapping = {DocumentService.normalize_whitespace(k).strip(): v for k, v in mapping.items()}
+
         if original_name in mapping:
             return mapping[original_name]
             
@@ -75,4 +77,11 @@ class DocumentService:
                     page = doc.load_page(page_num - 1)
                     text += f"\n--- Página {page_num} ---\n"
                     text += page.get_text()
-        return text
+        return DocumentService.normalize_whitespace(text)
+
+    @staticmethod
+    def normalize_whitespace(text: str) -> str:
+        """Colapsa múltiplos espaços/tabs em um único espaço, preservando quebras de linha."""
+        lines = text.splitlines()
+        normalized = [re.sub(r"[ \t]{2,}", " ", line).strip() for line in lines]
+        return "\n".join(normalized)    

@@ -3,7 +3,7 @@ import os
 from unittest.mock import MagicMock, patch
 
 from src.controllers.file_controller import FileController
-from mocks.configs import TEMPLATE_FILE_CONTROLLER
+from web.test.mocks.configs import TEMPLATE_FILE_CONTROLLER
 
 
 @pytest.fixture
@@ -93,67 +93,64 @@ def test_preview_pages_success(mock_get_count, mock_extract, mocks):
 @patch('src.controllers.file_controller.DocumentService.extract_text_from_pages')
 @patch('src.controllers.file_controller.DocumentService.get_pdf_page_count')
 def test_process_selected_files_success(mock_get_count, mock_extract, mocks):
-    """
-    Testa o fluxo completo de processamento:
-    1. Lê a página.
-    2. Chama a IA.
-    3. Acumula os dados.
-    4. Chama o formatador.
-    """
     controller, mock_config, mock_ai, mock_formatter, _ = mocks
-    
-    # Configura os mocks
+
     mock_get_count.return_value = 1
     mock_extract.return_value = "Texto da nota"
     mock_ai.extract_data.return_value = {
         "transacoes": [{"ativo": "PETR4", "valor": 100}]
     }
-    mock_formatter.format_data.return_value = {
+    mock_formatter.build_response.return_value = {          # <-- build_response, não format_data
+        "status": "success",
+        "message": "Processado com sucesso em 0.1s.",
         "data": {"NOTA": "Tabela formatada"},
-        "warnings": []
+        "warnings": [],
+        "debug": {"tempo_execucao": 0.1, "entrada_ia": "Texto da nota", "saida_ia": []}
     }
-    
+
     result = controller.process_selected_files(
         folder_path="/pasta",
         file_names=["nota.pdf"],
         category="pdf",
-        template_id="nota_corretagem",
+        template_data=TEMPLATE_FILE_CONTROLLER,
         model="qwen2.5:14b"
     )
-    
-    # Verifica se os métodos foram chamados
+
     mock_extract.assert_called_once()
     mock_ai.extract_data.assert_called_once()
     mock_config.add_processed_file.assert_called_once_with("nota.pdf")
-    mock_formatter.format_data.assert_called_once()
-    
-    # Verifica o retorno
+    mock_formatter.build_response.assert_called_once()      # <-- build_response, não format_data
+
     assert result["status"] == "success"
-    assert "Tabela formatada" in result["data"]["NOTA"]
+    assert result["data"] == {"NOTA": "Tabela formatada"}
 
 
 @patch('src.controllers.file_controller.DocumentService.extract_text_from_pages')
 @patch('src.controllers.file_controller.DocumentService.get_pdf_page_count')
 def test_process_selected_files_ia_error(mock_get_count, mock_extract, mocks):
-    """
-    Testa se um erro na IA (ex: JSON inválido) é capturado e reportado.
-    """
-    controller, _, mock_ai, _, _ = mocks
-    
+    controller, _, mock_ai, mock_formatter, _ = mocks
+
     mock_get_count.return_value = 1
     mock_extract.return_value = "Texto"
     mock_ai.extract_data.side_effect = Exception("Erro de conexão com Ollama")
-    
+    mock_formatter.build_response.return_value = {      # <-- ADICIONAR
+        "status": "success",
+        "message": "Processado com sucesso em 0.1s.",
+        "data": {},
+        "warnings": [],
+        "debug": {}
+    }
+
     result = controller.process_selected_files(
         folder_path="/pasta",
         file_names=["nota.pdf"],
         category="pdf",
-        template_id="nota_corretagem",
+        template_data=TEMPLATE_FILE_CONTROLLER,
         model="qwen2.5:14b"
     )
-    
-    # O processamento deve continuar e retornar uma mensagem de erro
-    assert "Erros: 1" in result["message"]
+
+    assert result["status"] == "success"
+    assert "Avisos: 1 erros de leitura" in result["message"]
 
 
 @patch('src.controllers.file_controller.DocumentService.get_pdf_page_count')
@@ -168,7 +165,7 @@ def test_process_selected_files_template_invalid(mock_get_count, mocks):
         folder_path="/pasta",
         file_names=["nota.pdf"],
         category="pdf",
-        template_id="template_inexistente",
+        template_data=None,
         model="qwen2.5:14b"
     )
     
