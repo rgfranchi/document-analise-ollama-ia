@@ -8,7 +8,7 @@
         "pdf_password": "880",
         "prompt_file": "nota_corretagem.md",
         "schema_file": "nota_corretagem_schema.json",
-        "output_file": "base_output.json"
+        "output_file": "nota_corretagem_output.json"
       },
       "carteira_dividendos": {
         "name": "Carteira de Dividendos",
@@ -20,6 +20,14 @@
         "page_numbers": [
           3
         ]
+      },
+      "cdb_nota_negociacao": {
+        "name": "CDB - Nota de negociacao",
+        "file_regex": ".*CDB.*\\.pdf",
+        "pdf_password": "29740",
+        "prompt_file": "cdb_rico.md",
+        "schema_file": "cdb_schema.json",
+        "output_file": "cdb_output.json"
       }
     }
   },
@@ -28,9 +36,15 @@
     "templates": {
       "email_cripto": {
         "name": "E-mail Mercado Bitcoin",
-        "prompt_file": "email_cripto.md",
-        "schema_file": "texto_mercado_bitcoin_schema.json",
-        "output_file": "texto_mercado_bitcoin_output.json"
+        "prompt_file": "email_mercado_bitcoin.md",
+        "schema_file": "email_mercado_bitcoin_schema.json",
+        "output_file": "email_mercado_bitcoin_output.json"
+      },
+      "extrato_mercado_bitcoin": {
+        "name": "Extrato Mercado Bitcoin",
+        "prompt_file": "extrato_mercado_bitcoin.md",
+        "schema_file": "extrato_mercado_bitcoin_schema.json",
+        "output_file": "extrato_mercado_bitcoin_output.json"
       }
     }
   }

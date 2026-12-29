@@ -149,8 +149,16 @@ class FormatterService:
                 condition = v.get("condition", "")
                 message = v.get("message", "Erro de validação.")
                 try:
-                    safe_vars = {k: float(val) for k, val in item.items() if isinstance(val, (int, float)) or (isinstance(val, str) and val.replace('.','',1).replace('-','',1).isdigit())}
-                   
+                    safe_vars = {}
+                    for k, val in item.items():
+                        if isinstance(val, (int, float)):
+                            safe_vars[k] = float(val)
+                        elif isinstance(val, str):
+                            # string numérica → float; string não numérica → mantém str
+                            if val.replace('.', '', 1).replace('-', '', 1).isdigit():
+                                safe_vars[k] = float(val)
+                            else:
+                                safe_vars[k] = val
                     if eval(condition, {"__builtins__": None, "abs": abs}, safe_vars):
                         if v.get("action") == "mark_error":
                             item["aviso"] = message
@@ -160,22 +168,34 @@ class FormatterService:
         return items, warnings
 
     def _apply_transforms(self, items: list, column_transforms: dict) -> list:
+        from datetime import datetime  # ou no topo do arquivo
+
         for item in items:
             for col_key, transform in column_transforms.items():
                 transform_type = transform.get("type")
-                if transform_type == "math":
-                    formula = transform.get("formula", "")
-                    try:
-                        safe_vars = {k: float(v) for k, v in item.items() if isinstance(v, (int, float))}
-                        safe_env = {"__builtins__": None, "abs": abs, "round": round}
-                        result_val = eval(formula, safe_env, safe_vars)
-                        item[col_key] = result_val if result_val is not None else 0.0
-                    except Exception as e:
-                        print(f"Erro no cálculo: {e}")
-                        item[col_key] = 0.0
-                elif transform_type == "map_asset":
-                    if col_key in item:
-                        item[col_key] = DocumentService.map_asset_name(str(item[col_key]))        
+
+                match transform_type:
+                    case "math":
+                        formula = transform.get("formula", "")
+                        try:
+                            safe_vars = {k: float(v) for k, v in item.items() if isinstance(v, (int, float))}
+                            safe_env = {"__builtins__": None, "abs": abs, "round": round}
+                            result_val = eval(formula, safe_env, safe_vars)
+                            item[col_key] = result_val if result_val is not None else 0.0
+                        except Exception as e:
+                            print(f"Erro no cálculo: {e}")
+                            item[col_key] = 0.0
+
+                    case "map_asset":
+                        if col_key in item:
+                            item[col_key] = DocumentService.map_asset_name(str(item[col_key]))
+
+                    case "default_date":
+                        if not item.get(col_key):
+                            fmt = transform.get("format", "DD/MM/YYYY")
+                            py_fmt = fmt.replace("DD", "%d").replace("MM", "%m").replace("YYYY", "%Y")
+                            item[col_key] = datetime.now().strftime(py_fmt)
+
         return items
 
     def _format_table(self, items: list, columns: list, global_sep: str) -> str:
